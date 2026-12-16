@@ -44,7 +44,10 @@ export default function Reveal({
           setShown(false);
         }
       },
-      { threshold: 0.15, rootMargin: "0px 0px -10% 0px" }
+      // threshold 0 (not a ratio like 0.15) so elements taller than the
+      // viewport still count as "visible" — a ratio threshold is unreachable
+      // for very tall content and would leave it stuck hidden (opacity 0).
+      { threshold: 0, rootMargin: "0px 0px -10% 0px" }
     );
 
     observer.observe(el);

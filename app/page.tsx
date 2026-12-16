@@ -167,7 +167,10 @@ export default async function Home() {
           </p>
         </Reveal>
 
-        <Reveal delay={120}>
+        {/* `once` is important: the grid grows tall when expanded, and a
+            re-hiding reveal can get stuck invisible on an element taller than
+            the viewport. Reveal once, then stay visible. */}
+        <Reveal delay={120} once>
           <GalleryGrid photos={photos} limit={3} />
         </Reveal>
       </section>
