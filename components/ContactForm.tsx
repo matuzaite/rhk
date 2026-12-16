@@ -5,14 +5,12 @@ import { useState } from "react";
 type Status = "idle" | "submitting" | "success" | "error";
 
 interface ContactFormProps {
-  /** Package chosen from the pricing cards, shown and sent with the message. */
+  /** Package chosen from the selector above; submitted with the message. */
   selectedPackage?: string | null;
-  onClearPackage?: () => void;
 }
 
 export default function ContactForm({
   selectedPackage,
-  onClearPackage,
 }: ContactFormProps = {}) {
   const [status, setStatus] = useState<Status>("idle");
 
@@ -57,20 +55,7 @@ export default function ContactForm({
   return (
     <form onSubmit={handleSubmit} className="space-y-5">
       {selectedPackage && (
-        <div className="flex items-center justify-between rounded-sm border border-white/25 bg-white/[0.06] px-4 py-3 text-sm">
-          <span>
-            <span className="text-white/50">Package:</span>{" "}
-            <span className="font-medium">{selectedPackage}</span>
-          </span>
-          <button
-            type="button"
-            onClick={onClearPackage}
-            className="text-xs text-white/50 underline underline-offset-4 hover:text-white"
-          >
-            Clear
-          </button>
-          <input type="hidden" name="package" value={selectedPackage} />
-        </div>
+        <input type="hidden" name="package" value={selectedPackage} />
       )}
 
       <div className="grid gap-5 sm:grid-cols-2">
