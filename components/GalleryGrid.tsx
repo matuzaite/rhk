@@ -76,7 +76,10 @@ export default function GalleryGrid({
         className={
           isPreview
             ? "grid grid-cols-3 gap-3"
-            : "columns-1 gap-4 sm:columns-2 lg:columns-3 [&>*]:mb-4"
+            : // Mobile: plain block stacking (a real single column). Only switch
+              // to CSS multi-column masonry at sm+ — multi-column with lazy
+              // images is unreliable on mobile browsers, so avoid it there.
+              "gap-4 [&>*]:mb-4 sm:columns-2 lg:columns-3"
         }
       >
         {visible.map((photo, i) => (
