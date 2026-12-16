@@ -112,3 +112,8 @@ export function categoriesFor(
 export function pickTall(photos: Photo[]): Photo | undefined {
   return photos.find((p) => p.orientation === "portrait") ?? photos[0];
 }
+
+/** Pick the first landscape photo (good for a full-bleed hero), falling back to any. */
+export function pickWide(photos: Photo[]): Photo | undefined {
+  return photos.find((p) => p.orientation === "landscape") ?? photos[0];
+}
