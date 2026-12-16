@@ -90,6 +90,14 @@ export default function GalleryGrid({
             className={`group relative block w-full overflow-hidden rounded-sm bg-white/5 tilt-card ${
               isPreview ? "aspect-square" : ""
             }`}
+            // Expanded cards get their real aspect ratio as a fixed box, so the
+            // image always has a size to fill (mobile browsers collapse `h-auto`
+            // inside this card). Same proportions as the photo → no cropping.
+            style={
+              isPreview
+                ? undefined
+                : { aspectRatio: `${photo.width} / ${photo.height}` }
+            }
             aria-label={`View ${photo.alt || categoryLabel(photo.category)}`}
           >
             <Image
@@ -99,9 +107,7 @@ export default function GalleryGrid({
               height={photo.height}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
               unoptimized
-              className={`w-full transition-transform duration-700 ease-out group-hover:scale-[1.04] ${
-                isPreview ? "h-full object-cover" : "h-auto"
-              }`}
+              className="h-full w-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.04]"
             />
             <div className="pointer-events-none absolute inset-0 flex items-end bg-gradient-to-t from-black/70 via-black/0 to-black/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100">
               <div className="p-5">
